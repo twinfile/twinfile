@@ -2,10 +2,10 @@
 
 import { createElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { resolveMapboxKeyFromEnv, resolveMaptilerKeyFromEnv } from '@local-hosting/geokit/env/map-credentials';
-import { firstEnv, readRuntimeEnv } from '@local-hosting/geokit/env/primitives';
+import { resolveMapboxKeyFromEnv, resolveMaptilerKeyFromEnv } from '@local-hosting/waystone/env/map-credentials';
+import { firstEnv, readRuntimeEnv } from '@local-hosting/waystone/env/primitives';
 
-import '@local-hosting/geokit/ui/theme.css';
+import '@local-hosting/waystone/ui/theme.css';
 
 import { placePinSupportsIsochrone } from './map-place-pin.js';
 import type { LngLat, MapDraft, TwinfileFeature } from './types/map-draft.js';
@@ -32,10 +32,10 @@ export type TwinfileMapProps = {
 
 type GkMapElement = HTMLElement & { resizeAndRepaintMap?: () => void };
 
-let geokitLoadPromise: Promise<void> | undefined;
-let geokitLoadToken: string | undefined;
+let waystoneLoadPromise: Promise<void> | undefined;
+let waystoneLoadToken: string | undefined;
 
-/** Hosts `gk-map`. Drawing colors come from the geokit theme. */
+/** Hosts `gk-map`. Drawing colors come from the waystone theme. */
 export function TwinfileMap({
   draft,
   unitKey,
@@ -46,7 +46,7 @@ export function TwinfileMap({
   const mapboxToken = mapboxTokenProp ?? resolveMapboxKeyFromEnv();
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const [mapEl, setMapEl] = useState<GkMapElement | null>(null);
-  const [geokitReady, setGeokitReady] = useState(false);
+  const [waystoneReady, setWaystoneReady] = useState(false);
   const [containerReady, setContainerReady] = useState(false);
   const [mapMountId, setMapMountId] = useState(0);
   const sizedRef = useRef(false);
@@ -54,22 +54,22 @@ export function TwinfileMap({
   useEffect(() => {
     let cancelled = false;
     const tokenKey = mapboxToken ?? '';
-    if (geokitLoadPromise && geokitLoadToken !== tokenKey) {
-      geokitLoadPromise = undefined;
+    if (waystoneLoadPromise && waystoneLoadToken !== tokenKey) {
+      waystoneLoadPromise = undefined;
     }
-    geokitLoadToken = tokenKey;
-    geokitLoadPromise ??= loadGeokitElements(mapboxToken);
-    void geokitLoadPromise
+    waystoneLoadToken = tokenKey;
+    waystoneLoadPromise ??= loadGeokitElements(mapboxToken);
+    void waystoneLoadPromise
       .then(async () => {
         if (typeof customElements !== 'undefined') {
           await customElements.whenDefined('gk-map');
         }
-        if (!cancelled) setGeokitReady(true);
+        if (!cancelled) setWaystoneReady(true);
       })
       .catch((error: unknown) => {
         console.error(error);
-        geokitLoadPromise = undefined;
-        if (!cancelled) setGeokitReady(false);
+        waystoneLoadPromise = undefined;
+        if (!cancelled) setWaystoneReady(false);
       });
     return () => {
       cancelled = true;
@@ -103,20 +103,20 @@ export function TwinfileMap({
   }, [container, mapEl]);
 
   useEffect(() => {
-    if (!mapEl || !containerReady || !geokitReady) return;
+    if (!mapEl || !containerReady || !waystoneReady) return;
     const handle = window.requestAnimationFrame(() => {
       mapEl.resizeAndRepaintMap?.();
     });
     return () => window.cancelAnimationFrame(handle);
-  }, [mapEl, containerReady, geokitReady, draft.features.length, draft.camera.lat, draft.camera.lng]);
+  }, [mapEl, containerReady, waystoneReady, draft.features.length, draft.camera.lat, draft.camera.lng]);
 
   const mapOverlays = useMemo(
     () =>
-      mapChildren(draft.features, geokitReady && Boolean(mapboxToken)).filter(
+      mapChildren(draft.features, waystoneReady && Boolean(mapboxToken)).filter(
         (child): child is Exclude<ReactNode, null | undefined | false> =>
           child !== null && child !== undefined && child !== false,
       ),
-    [draft.features, geokitReady, mapboxToken],
+    [draft.features, waystoneReady, mapboxToken],
   );
 
   const camera = draft.camera;
@@ -132,9 +132,9 @@ export function TwinfileMap({
             className: 'twinfile-editor__map-hint',
             style: mapHintStyle,
           },
-          'Map needs MAPTILER_KEY (site .env, local-hosting/geokit/.env via TF_GEOKIT_ROOT, or GEOKIT_MAP_API_KEY).',
+          'Map needs MAPTILER_KEY (site .env, local-hosting/waystone/.env via TF_WAYSTONE_ROOT, or WAYSTONE_MAP_API_KEY).',
         )
-      : !geokitReady
+      : !waystoneReady
         ? createElement('p', { className: 'twinfile-editor__map-hint', style: mapHintStyle }, 'Loading map…')
         : !containerReady
           ? createElement('p', { className: 'twinfile-editor__map-hint', style: mapHintStyle }, 'Preparing map…')
@@ -186,13 +186,13 @@ function mapChildren(features: TwinfileFeature[], showIsochrone: boolean): React
 }
 
 function h3Cell(id: string, h3: string): ReactNode {
-  return geokitElement(`h3:${id}`, 'gk-h3', {
+  return waystoneElement(`h3:${id}`, 'gk-h3', {
     'h3-index': h3,
   });
 }
 
 function isochrone(id: string, lat: number, lng: number): ReactNode {
-  return geokitElement(`isochrone:${id}`, 'gk-isochrone', {
+  return waystoneElement(`isochrone:${id}`, 'gk-isochrone', {
     lat: String(lat),
     lng: String(lng),
     time: '15',
@@ -203,7 +203,7 @@ function isochrone(id: string, lat: number, lng: number): ReactNode {
 }
 
 /** Geokit elements expose getter-only fields such as `time` and `glow`. Set attributes directly. */
-function geokitElement(key: string, tag: string, attrs: Record<string, string>): ReactNode {
+function waystoneElement(key: string, tag: string, attrs: Record<string, string>): ReactNode {
   return createElement(tag, {
     key,
     ref: (node: HTMLElement | null) => {
@@ -219,7 +219,7 @@ function renderFeature(feature: TwinfileFeature, index: number): ReactNode {
   switch (geometry.type) {
     case 'Point': {
       const [lng, lat] = geometry.coordinates;
-      return geokitElement(key, 'gk-point', {
+      return waystoneElement(key, 'gk-point', {
         lat: String(lat),
         lng: String(lng),
         size: '4',
@@ -248,9 +248,9 @@ function renderFeature(feature: TwinfileFeature, index: number): ReactNode {
   }
 }
 
-/** Load geokit in the browser. Its element classes extend HTMLElement. */
+/** Load waystone in the browser. Its element classes extend HTMLElement. */
 async function loadGeokitElements(mapboxToken?: string): Promise<void> {
-  const ui = await import('@local-hosting/geokit/ui');
+  const ui = await import('@local-hosting/waystone/ui');
   void ui.MapElement;
   void ui.PointElement;
   void ui.PolygonElement;
@@ -270,9 +270,9 @@ async function loadGeokitElements(mapboxToken?: string): Promise<void> {
  * variable, which webpack cannot bundle, so the isochrone router stays empty.
  */
 async function registerMapboxTravel(mapboxToken: string): Promise<void> {
-  const mapbox = await import('@local-hosting/geokit/mapbox');
+  const mapbox = await import('@local-hosting/waystone/mapbox');
   await mapbox.registerMapboxPlugin({ mapboxAccessToken: mapboxToken });
-  const routers = await import('@local-hosting/geokit/service/setup-capability-routers');
+  const routers = await import('@local-hosting/waystone/service/setup-capability-routers');
   await routers.rebuildCapabilityRouters();
 }
 

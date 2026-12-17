@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { placeScaffoldForSlug } from '@local-hosting/geotypes';
+import { placeScaffoldForSlug } from '@local-hosting/trailmark/places';
 import { parse as parseYaml } from 'yaml';
 import { describe, expect, it } from 'vitest';
 
@@ -17,7 +17,7 @@ describe('initPlaceFromGeotype', () => {
     try {
       initPlaceFromGeotype(dir, {
         geotype: 'shopping_mall',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'my-mall',
         useFrom: true,
       });
@@ -33,7 +33,7 @@ describe('initPlaceFromGeotype', () => {
       expect(twinfile.from).toBe(placeBaseRefForArchetype(scaffold!.archetype));
       expect(twinfile.geotype).toEqual({
         primary: 'shopping_mall',
-        registry: '@local-hosting/geotypes@0.2.0',
+        registry: '@local-hosting/trailmark@0.3.2',
       });
       expect(twinfile.layers).toBeUndefined();
       const steps = twinfile.steps as Array<Record<string, unknown>>;
@@ -55,7 +55,7 @@ describe('initPlaceFromGeotype', () => {
     try {
       initPlaceFromGeotype(dir, {
         geotype: 'university',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'campus-demo',
         useFrom: true,
       });
@@ -72,7 +72,7 @@ describe('initPlaceFromGeotype', () => {
     try {
       initPlaceFromGeotype(dir, {
         geotype: 'shopping_mall',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'my-mall',
         useFrom: true,
       });
@@ -87,7 +87,7 @@ describe('initPlaceFromGeotype', () => {
     try {
       initPlaceFromGeotype(dir, {
         geotype: 'creek',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'creek-demo',
         useFrom: false,
       });

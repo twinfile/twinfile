@@ -2,7 +2,7 @@ import { mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-import { resolveGeotypeRef, schemaOrgTypeForGeotypeRef } from '@local-hosting/geotypes';
+import { resolveGeotypeRef, schemaOrgTypeForGeotypeRef } from '@local-hosting/trailmark/places';
 
 import type { TwinfileRef } from '@twinfile/twinfile';
 import { twinHeadPath } from '@twinfile/twinfile';

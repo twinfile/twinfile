@@ -65,11 +65,11 @@
         "primary": {
           "type": "string",
           "minLength": 1,
-          "description": "Geotype slug or acronym from @local-hosting/geotypes"
+          "description": "Geotype slug or acronym from @local-hosting/trailmark/places"
         },
         "registry": {
           "type": "string",
-          "description": "Pinned taxonomy package (e.g. @local-hosting/geotypes@0.1.0)"
+          "description": "Pinned taxonomy package (e.g. @local-hosting/trailmark@0.3.2)"
         }
       },
       "additionalProperties": false

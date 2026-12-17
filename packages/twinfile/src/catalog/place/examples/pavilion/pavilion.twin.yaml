@@ -8,7 +8,7 @@ stability: example
 geotype:
   # Closest venue slug until a dedicated pavilion/exhibition pin exists.
   primary: museum
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: Example pavilion

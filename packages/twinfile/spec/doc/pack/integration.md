@@ -14,7 +14,7 @@ Any application can depend on the **open stack** alone. Hosts add realtime UI, l
 | Scenarios | Events, `clock`, optional runners (`use.runner`); timeline in `@twinfile/twinfile` |
 | World session | — | Host **player** (not open package yet): `timeline.at(t)` → module bus — [World session](../place/world-session.md) |
 | Agents | MCP — see [MCP coverage](#mcp-coverage) |
-| Taxonomy | [`@local-hosting/geotypes`](https://github.com/local-hosting/geotypes) (external OSS; semver pin on twinfile) |
+| Taxonomy | [`@local-hosting/trailmark`](https://github.com/local-hosting/trailmark) (external OSS; semver pin on twinfile) |
 | Patch graph | Schema + `twin check --profile processors` — [patch](patch.md), [roadmap](integration-roadmap.md) |
 
 ## Host extensions (do not import from `@twinfile/twinfile`)

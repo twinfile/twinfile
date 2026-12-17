@@ -17,7 +17,7 @@ See also [Composition](../build/composition.md) (unit-level `from:` / `layers:`)
 | Runtime config | **`spaces[]`**, **`openings`**, **`visits`** | Graph, connectivity, default path |
 | Per-process flags | **`spaces[].exposure`** | `indoor`, `outdoor`, `covered`, … on **each** zone |
 
-**`twin init place <dir> --geotype <slug>`** writes `from:`, `geotype:`, starter **`place/place.yaml`** (scaffold **`archetype`** + **`authoring_scale`** from `@local-hosting/geotypes`), and a **`layers:`** list. When **`suggestBuildingImportForSlug(slug)`** is true (today: resolved **`campus`** archetype — see `suggest_building_import` in `@local-hosting/geotypes` rules), init also writes **`place/BUILDINGS.md`** (RFC 0009 nested-building checklist). Edit the recipe; override **`archetype`** when your story is finer than the map default.
+**`twin init place <dir> --geotype <slug>`** writes `from:`, `geotype:`, starter **`place/place.yaml`** (scaffold **`archetype`** + **`authoring_scale`** from `@local-hosting/trailmark/places`), and a **`layers:`** list. When **`suggestBuildingImportForSlug(slug)`** is true (today: resolved **`campus`** archetype — see `suggest_building_import` in `@local-hosting/trailmark/places` rules), init also writes **`place/BUILDINGS.md`** (RFC 0009 nested-building checklist). Edit the recipe; override **`archetype`** when your story is finer than the map default.
 
 ## Two questions → one `archetype`
 
@@ -53,7 +53,7 @@ kind: place
 name: my-expo
 geotype:
   primary: convention_center
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 layers:
   - place/place.yaml      # LAYOUT + site ext
   - place/visits.yaml     # default tour beats
@@ -137,7 +137,7 @@ The **minimal runnable layout recipe** is **`from:`** + **`place/place.yaml`** (
 
 | Step | Twinfile | Docker analogy | When |
 | --- | --- | --- | --- |
-| **Registry pin** | `geotype.primary` + `registry` on `<unit>.twin.yaml` | Base image label / SBOM component | `twin init --geotype`; ties unit to `@local-hosting/geotypes` |
+| **Registry pin** | `geotype.primary` + `registry` on `<unit>.twin.yaml` | Base image label / SBOM component | `twin init --geotype`; ties unit to `@local-hosting/trailmark/places` |
 | **Event hooks** | `bindings/*.yaml` in **`layers:`** | `HEALTHCHECK` / sidecar config | Scenarios need role → space bindings; base role tags or local plan paths ([compose order](../build/composition.md#authoring-compose-order-canonical)) |
 | **Map geometry** | **`sources/`** + **`geometry.ref`** on spaces | Mount external volume | Optional; builds MUST NOT require geometry |
 | **Human + agent map** | **`docs/layout.md`**, **`ext/layout-index.yaml`** | README in image | Large sites; read before full `spaces` scan ([checklist](layout-navigation.md#checklist-for-a-new-large-place)) |

@@ -1,4 +1,4 @@
-import { placeDecorationsForSlug, type PlaceLayerKind } from '@local-hosting/geotypes';
+import { placeDecorationsForSlug, type PlaceLayerKind } from '@local-hosting/trailmark/places';
 
 import { loadTwinfile } from '@twinfile/twinfile';
 import { twinHeadPath } from '@twinfile/twinfile';
@@ -18,7 +18,7 @@ export type DecoratePlaceResult = {
   starterLayers: StarterLayerKind[];
   bindings: string[];
   suggestedLayers: PlaceLayerKind[];
-  /** Event ids from geotypes — wire with `bind:` + the event catalog. */
+  /** Event ids from trailmark — wire with `bind:` + the event catalog. */
   eventHints?: string[];
 };
 

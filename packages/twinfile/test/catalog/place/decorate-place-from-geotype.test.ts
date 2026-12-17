@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { placeAxesForSlug, placeDecorationsForSlug } from '@local-hosting/geotypes';
+import { placeAxesForSlug, placeDecorationsForSlug } from '@local-hosting/trailmark/places';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
@@ -34,7 +34,7 @@ describe('decoratePlaceFromGeotype', () => {
     const unitDir = join(dir, slug.replace(/_/g, '-'));
     initPlaceFromGeotype(unitDir, {
       geotype: slug,
-      geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+      geotypeRegistry: '@local-hosting/trailmark@0.3.2',
       unitName: slug.replace(/_/g, '-'),
       useFrom: true,
     });
@@ -53,7 +53,7 @@ describe('decoratePlaceFromGeotype', () => {
     const unitDir = join(dir, 'corner-shop');
     initPlaceFromGeotype(unitDir, {
       geotype: 'convenience_store',
-      geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+      geotypeRegistry: '@local-hosting/trailmark@0.3.2',
       unitName: 'corner-shop',
       useFrom: true,
     });
@@ -73,7 +73,7 @@ describe('decoratePlaceFromGeotype', () => {
     const unitDir = join(dir, 'hospital');
     initPlaceFromGeotype(unitDir, {
       geotype: 'hospital',
-      geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+      geotypeRegistry: '@local-hosting/trailmark@0.3.2',
       unitName: 'hospital',
       useFrom: true,
     });
@@ -85,7 +85,7 @@ describe('decoratePlaceFromGeotype', () => {
     expect(() =>
       initPlaceFromGeotype(join(dir, 'stop-sign'), {
         geotype: 'stop_sign',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'stop-sign',
         useFrom: true,
       }),

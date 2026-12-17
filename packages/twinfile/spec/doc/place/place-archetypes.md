@@ -41,11 +41,11 @@ Indoor / outdoor / covered is **not** an axis â€” it stays **`spaces[].exposure`
 | area | flat | free | `open_area` | `twinfile/base-open-area:0.1.0` | park, field, campground, farm |
 | route | flat | sequenced | `linear` | `twinfile/base-linear:0.1.0` | trail, creek reach, pipeline, rail yard |
 
-Combinations not listed (e.g. `route` + `stacked`, `footprint` + `sequenced`) are **invalid**; tools MUST reject them rather than guess. The table is exported as **`PLACE_ARCHETYPE_AXES`** from `@local-hosting/geotypes`; **`archetypeForAxes`** performs the lookup.
+Combinations not listed (e.g. `route` + `stacked`, `footprint` + `sequenced`) are **invalid**; tools MUST reject them rather than guess. The table is exported as **`PLACE_ARCHETYPE_AXES`** from `@local-hosting/trailmark/places`; **`archetypeForAxes`** performs the lookup.
 
 A **site with floored buildings** (airport, hospital, mall property) is `campus`: `level` is optional across the site, so floored buildings set `level` on their spaces and grounds do not.
 
-## Resolution in `@local-hosting/geotypes`
+## Resolution in `@local-hosting/trailmark/places`
 
 `yarn sync:place-archetypes` materializes **`extent`**, **`vertical`**, **`movement`**, and **`archetype`** on every registry slug. Each axis resolves independently:
 
@@ -59,7 +59,7 @@ Sources: category roots in `data/category/*.yml` set **`extent`** (`footprint` Â
 
 ### Assets are not places
 
-A registry slug for a **point asset with no interior** (stop sign, traffic light, fire hydrant, utility pole, meter, valve, well, tower, ATM) is **not a place**. Each one is listed under **`assets:`** in `place-archetype-rules.yml`. Asset slugs stay in the geotypes registry (`GEOTYPE_SLUGS`, crosswalks), but:
+A registry slug for a **point asset with no interior** (stop sign, traffic light, fire hydrant, utility pole, meter, valve, well, tower, ATM) is **not a place**. Each one is listed under **`assets:`** in `place-archetype-rules.yml`. Asset slugs stay in the trailmark registry (`GEOTYPE_SLUGS`, crosswalks), but:
 
 - They get no axes, archetype, or decorations, and they are absent from `GEOTYPE_LAYOUT_META_BY_SLUG`. They are listed in **`GEOTYPE_ASSET_SLUGS`** and checked with **`isAssetGeotype`**.
 - `twin init place --geotype <asset>` MUST fail. Model the asset as a row in the containing place's **`assets.yaml`** layer instead (e.g. a hydrant on a `public_park` place).
@@ -71,7 +71,7 @@ Point geometry alone does not make a slug an asset: shops, cafes, and banks are 
 
 Every registry slug is a **venue** or a **resource**. A venue is a place a person can be in, at, or travel along (shop, house, airport, highway, creek). A resource is equipment or conveyance fixed on the map (`stop_sign`, `underground_cable`, `gas_pipeline`). Point assets are resources. A moving dot (person, agent, robotic car) is an actor, not a geotype.
 
-The catalogs are `data/venue/features.yml` and `data/resource/features.yml` in `@local-hosting/geotypes`. `geotypeKindForSlug` reads the divide.
+The catalogs are `data/venue/features.yml` and `data/resource/features.yml` in `@local-hosting/trailmark/places`. `geotypeKindForSlug` reads the divide.
 
 ## Decorations
 

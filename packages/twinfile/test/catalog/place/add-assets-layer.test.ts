@@ -15,7 +15,7 @@ describe('add assets layer', () => {
     try {
       initPlaceFromGeotype(dir, {
         geotype: 'shopping_mall',
-        geotypeRegistry: '@local-hosting/geotypes@0.2.0',
+        geotypeRegistry: '@local-hosting/trailmark@0.3.2',
         unitName: 'decor-test',
         useFrom: true,
       });

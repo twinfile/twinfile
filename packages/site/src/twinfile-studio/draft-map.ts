@@ -12,7 +12,7 @@ import type {
 
 const EMPTY_CAMERA: MapCamera = { lat: 0, lng: 0, zoom: 1 };
 
-/** Parse the editor buffer into geokit features. Invalid YAML keeps sibling files. */
+/** Parse the editor buffer into waystone features. Invalid YAML keeps sibling files. */
 export function draftMapFromText(text: string): MapDraft {
   const features: TwinfileFeature[] = [];
   const errors: string[] = [];

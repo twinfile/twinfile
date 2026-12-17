@@ -3,23 +3,23 @@ import { join, resolve } from 'node:path'
 import { parseEnv } from 'node:util'
 
 /**
- * Map keys for twinfile site dev: npm install, sibling local-hosting/geokit, or TF_GEOKIT_ROOT.
+ * Map keys for twinfile site dev: npm install, sibling local-hosting/waystone, or TF_WAYSTONE_ROOT.
  *
  * @param {string} siteRoot Absolute path to packages/site
  * @returns {string | undefined}
  */
-export function resolveGeokitRoot(siteRoot) {
-  const fromEnv = process.env.TF_GEOKIT_ROOT?.trim()
+export function resolveWaystoneRoot(siteRoot) {
+  const fromEnv = process.env.TF_WAYSTONE_ROOT?.trim()
   if (fromEnv && existsSync(join(fromEnv, 'package.json'))) {
     return resolve(fromEnv)
   }
 
-  const siblingCheckout = resolve(siteRoot, '../../../../local-hosting/geokit')
+  const siblingCheckout = resolve(siteRoot, '../../../../local-hosting/waystone')
   if (existsSync(join(siblingCheckout, 'package.json'))) {
     return siblingCheckout
   }
 
-  const installed = resolve(siteRoot, 'node_modules/@local-hosting/geokit')
+  const installed = resolve(siteRoot, 'node_modules/@local-hosting/waystone')
   if (existsSync(join(installed, 'package.json'))) {
     return installed
   }
@@ -27,12 +27,12 @@ export function resolveGeokitRoot(siteRoot) {
   return undefined
 }
 
-/** @param {string} geokitRoot */
-export function loadGeokitDotenv(geokitRoot) {
+/** @param {string} waystoneRoot */
+export function loadWaystoneDotenv(waystoneRoot) {
   const merged = {}
   const paths = [
-    join(geokitRoot, '.env'),
-    join(geokitRoot, '..', '..', '.env'),
+    join(waystoneRoot, '.env'),
+    join(waystoneRoot, '..', '..', '.env'),
   ]
   for (const dotenvPath of paths) {
     if (!existsSync(dotenvPath)) continue

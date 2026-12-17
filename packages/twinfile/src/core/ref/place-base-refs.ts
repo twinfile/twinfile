@@ -1,8 +1,8 @@
 /** Golden place bases published under ghcr.io/local-hosting/twinfile/* (see examples base-*). */
 
-import type { PlaceArchetype } from '@local-hosting/geotypes';
+import type { PlaceArchetype } from '@local-hosting/trailmark/places';
 
-export { isPlaceArchetype, type PlaceArchetype } from '@local-hosting/geotypes';
+export { isPlaceArchetype, type PlaceArchetype } from '@local-hosting/trailmark/places';
 
 export const DEFAULT_PLACE_BASE_REFS: Record<PlaceArchetype, string> = {
   single_level: 'twinfile/base-single-level:0.1.0',

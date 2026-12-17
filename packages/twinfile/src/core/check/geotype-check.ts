@@ -1,4 +1,4 @@
-import { resolveGeotypeRef } from '@local-hosting/geotypes';
+import { resolveGeotypeRef } from '@local-hosting/trailmark/places';
 
 import type { TwinError } from '../types/twin-error.js';
 import { parseGeotypeTwinfile } from '../types/geotype-twinfile.js';
@@ -28,7 +28,7 @@ export function checkGeotypeTwinfile(
   if (resolveGeotypeRef(geotype.primary)) return null;
   return {
     code: 'E_GEOTYPE_UNKNOWN',
-    message: `Unknown geotype.primary "${geotype.primary}" (expected @local-hosting/geotypes slug or acronym)`,
+    message: `Unknown geotype.primary "${geotype.primary}" (expected @local-hosting/trailmark/places slug or acronym)`,
     file,
   };
 }

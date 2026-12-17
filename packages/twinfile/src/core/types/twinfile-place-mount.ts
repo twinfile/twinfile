@@ -24,7 +24,7 @@ export type TwinfilePlaceMount = {
   title: string;
   /** Resolved slug from manifest `geotype.primary`. */
   geotypePrimary?: string;
-  /** Schema.org `@type` from geotypes crosswalk, when mapped. */
+  /** Schema.org `@type` from trailmark crosswalk, when mapped. */
   schemaOrgType?: string;
   spaceIds: readonly string[];
   defaultSpaceId?: string;

@@ -7,7 +7,7 @@ version: 0.2.0
 stability: example
 geotype:
   primary: intermodal_facility
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: King's Cross, London

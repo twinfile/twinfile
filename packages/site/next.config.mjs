@@ -6,7 +6,7 @@ import nextMDX from '@next/mdx'
 import { recmaPlugins } from './src/mdx/recma.mjs'
 import { rehypePlugins } from './src/mdx/rehype.mjs'
 import { remarkPlugins } from './src/mdx/remark.mjs'
-import { loadGeokitDotenv, resolveGeokitRoot } from './scripts/resolve-geokit-root.mjs'
+import { loadWaystoneDotenv, resolveWaystoneRoot } from './scripts/resolve-waystone-root.mjs'
 import withSearch from './src/mdx/search.mjs'
 
 const withMDX = nextMDX({
@@ -19,30 +19,30 @@ const withMDX = nextMDX({
 
 const appRoot = path.dirname(fileURLToPath(import.meta.url))
 
-const geokitRoot = resolveGeokitRoot(appRoot)
-const geokitEnv = geokitRoot ? loadGeokitDotenv(geokitRoot) : {}
+const waystoneRoot = resolveWaystoneRoot(appRoot)
+const waystoneEnv = waystoneRoot ? loadWaystoneDotenv(waystoneRoot) : {}
 
-const maptilerFromGeokit =
-  geokitEnv.NEXT_PUBLIC_MAPTILER_KEY ??
-  geokitEnv.MAPTILER_KEY ??
-  geokitEnv.MAPTILER_API_KEY ??
-  geokitEnv.GEOKIT_MAP_API_KEY
+const maptilerFromWaystone =
+  waystoneEnv.NEXT_PUBLIC_MAPTILER_KEY ??
+  waystoneEnv.MAPTILER_KEY ??
+  waystoneEnv.MAPTILER_API_KEY ??
+  waystoneEnv.WAYSTONE_MAP_API_KEY
 const mapEnv = {
   NEXT_PUBLIC_MAPTILER_KEY:
     process.env.NEXT_PUBLIC_MAPTILER_KEY ??
     process.env.MAPTILER_KEY ??
-    maptilerFromGeokit,
+    maptilerFromWaystone,
   MAPBOX_TOKEN:
     process.env.MAPBOX_TOKEN ??
-    geokitEnv.MAPBOX_TOKEN ??
-    geokitEnv.MAPBOX_ACCESS_TOKEN,
+    waystoneEnv.MAPBOX_TOKEN ??
+    waystoneEnv.MAPBOX_ACCESS_TOKEN,
 }
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: Object.fromEntries(Object.entries(mapEnv).filter(([, value]) => value)),
   outputFileTracingRoot: appRoot,
-  transpilePackages: ['@local-hosting/geokit'],
+  transpilePackages: ['@local-hosting/waystone'],
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   outputFileTracingIncludes: {
     '/**/*': ['./src/app/**/*.mdx'],

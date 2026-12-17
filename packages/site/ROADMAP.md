@@ -15,7 +15,7 @@ Maintainer index (not published on twinfile.org). Public stack: [`STACK.md`](STA
 | [`packages/twinfile/src/simulator/`](../twinfile/src/simulator/) | `@twinfile/twinfile/simulator` | `yarn check` |
 | [`packages/site/`](.) | `@local-hosting/twinfile-docs` | `yarn lint`, `yarn build` |
 
-**External OSS (registry only):** [`@local-hosting/geotypes`](https://github.com/local-hosting/geotypes) — not in this org; gate in the geotypes repo, not `check:twinfile`.
+**External OSS (registry only):** [`@local-hosting/trailmark`](https://github.com/local-hosting/trailmark) — not in this org; gate in the trailmark repo, not `check:twinfile`.
 
 ## Milestones
 
@@ -38,4 +38,4 @@ Maintainer index (not published on twinfile.org). Public stack: [`STACK.md`](STA
 
 ## Out of scope
 
-**Registry deps:** **npmjs** — **`@local-hosting/logger`**, **`@local-hosting/geokit`**; GitHub Packages — **`@local-hosting/geotypes`** (scoped).
+**Registry deps:** **npmjs** — **`@local-hosting/logger`**, **`@local-hosting/waystone`**; GitHub Packages — **`@local-hosting/trailmark/places`** (scoped).

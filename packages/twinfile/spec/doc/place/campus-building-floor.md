@@ -101,7 +101,7 @@ steps:
 
 ## Authoring checklist
 
-1. **`twin init place … --geotype <slug>`** — campus slugs get `base-campus`, optional **`PARTS.md`** ([`examples/PARTS.md`](../../../../catalog/place/examples/PARTS.md)), and `suggest_building_import` from geotypes.
+1. **`twin init place … --geotype <slug>`** — campus slugs get `base-campus`, optional **`PARTS.md`** ([`examples/PARTS.md`](../../../../catalog/place/examples/PARTS.md)), and `suggest_building_import` from trailmark.
 2. **Site first** — anchor building space id, outdoor/covered zones, `levels` if more than one slice matters on the map.
 3. **`twin init place parts/<name> --geotype …`** for each building, then `twin fmt --upgrade=2 --recursive`.
 4. **Copy** — append `copy: ./parts/<name>` with `into: <anchor>` after the patch that declares the anchor. Floors: the building appends `copy: ./floors/<floor>` with a `prefix:`.

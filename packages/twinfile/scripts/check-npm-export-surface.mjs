@@ -80,11 +80,11 @@ if (missing.length > 0) {
   process.exit(1)
 }
 
-const geotypesInstalled =
-  existsSync(join(pkgRoot, 'node_modules/@local-hosting/geotypes/package.json')) ||
-  existsSync(join(pkgRoot, '../../node_modules/@local-hosting/geotypes/package.json'))
-if (!geotypesInstalled) {
-  console.error('check-npm-export-surface: @local-hosting/geotypes not installed')
+const trailmarkInstalled =
+  existsSync(join(pkgRoot, 'node_modules/@local-hosting/trailmark/package.json')) ||
+  existsSync(join(pkgRoot, '../../node_modules/@local-hosting/trailmark/package.json'))
+if (!trailmarkInstalled) {
+  console.error('check-npm-export-surface: @local-hosting/trailmark not installed')
   process.exit(1)
 }
 

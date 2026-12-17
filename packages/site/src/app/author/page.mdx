@@ -11,7 +11,7 @@ Normative field lists live in the spec ([place layers](https://github.com/twinfi
 
 ## Geotype {{ anchor: false }}
 
-`geotype.primary` is a slug from a pinned `@local-hosting/geotypes` registry. The slug picks an archetype and a golden base. `twin check` fails when the slug is missing from that pin.
+`geotype.primary` is a slug from a pinned `@local-hosting/trailmark/places` registry. The slug picks an archetype and a golden base. `twin check` fails when the slug is missing from that pin.
 
 | Map surface | Archetype | Base |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Indoor, covered, and outdoor program is `exposure` on each space. It does not ch
 twin init place ./my-mall --geotype shopping_mall --name my-mall
 ```
 
-That command writes `from:`, `geotype`, a thin starter `place/place.yaml` (site identity only — `archetype` and `authoring_scale` come from the **`from:`** base), and starter `assets` / `sensors` steps when the geotype suggests them. When `@local-hosting/geotypes` **`suggestBuildingImportForSlug`** is true for your slug (today: resolved **campus** archetype), init also writes `place/parts/README.md` (RFC 0009 nested-part checklist). Override `archetype` in `place/place.yaml` only when the twin is finer than the map default.
+That command writes `from:`, `geotype`, a thin starter `place/place.yaml` (site identity only — `archetype` and `authoring_scale` come from the **`from:`** base), and starter `assets` / `sensors` steps when the geotype suggests them. When `@local-hosting/trailmark/places` **`suggestBuildingImportForSlug`** is true for your slug (today: resolved **campus** archetype), init also writes `place/parts/README.md` (RFC 0009 nested-part checklist). Override `archetype` in `place/place.yaml` only when the twin is finer than the map default.
 
 ## Inherit and patch {{ anchor: false }}
 
@@ -47,7 +47,7 @@ version: 0.1.0
 stability: example
 geotype:
   primary: intermodal_facility
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place: { name: Mobility hub campus, kind: mobility_hub, timezone: America/New_York }
   - levels:

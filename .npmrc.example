@@ -1,6 +1,6 @@
-# Route by package — do not set @local-hosting:registry to GitHub for the whole scope.
-@local-hosting/geokit:registry=https://registry.npmjs.org/
-@local-hosting/geotypes:registry=https://registry.npmjs.org/
+# Route by package — trailmark on GitHub Packages; waystone/logger may be npmjs or GH.
+@local-hosting/waystone:registry=https://registry.npmjs.org/
+@local-hosting/trailmark:registry=https://npm.pkg.github.com
 @local-hosting/logger:registry=https://registry.npmjs.org/
 @twinfile:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

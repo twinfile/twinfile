@@ -5,7 +5,7 @@ import {
   type PlaceArchetype,
   type PlaceArchetypeAxes,
   type PlaceAxes,
-} from '@local-hosting/geotypes';
+} from '@local-hosting/trailmark/places';
 
 import type { PlaceComposeEntry, ResolvedPlaceAxes } from '@twinfile/twinfile';
 import type { Result } from '@twinfile/twinfile';

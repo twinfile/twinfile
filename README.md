@@ -74,11 +74,11 @@ See [`packages/site/STACK.md`](packages/site/STACK.md) and [`packages/site/ROADM
 
 Classification and simulation are different packages.
 
-**`../geotypes` classifies.** A registry slug (`hotel`, `public_park`, `fire_hydrant`) resolves to three axes — extent, vertical, movement — and those axes look up one archetype (`single_level`, `indoor_stack`, `campus`, `open_area`, `linear`). `placeScaffoldForSlug` returns the archetype and a suggested `authoring_scale`. `placeDecorationsForSlug` suggests events and layer files. `isAssetGeotype` marks a point with no interior (hydrant, meter, pole) as an asset row, not a place. Provider crosswalks cover Foursquare, Google, OSM, and HERE. The map picture is the oracle: a pin, a site boundary, open land, or a line.
+**`@local-hosting/trailmark/places` classifies.** A registry slug (`hotel`, `public_park`, `fire_hydrant`) resolves to three axes — extent, vertical, movement — and those axes look up one archetype (`single_level`, `indoor_stack`, `campus`, `open_area`, `linear`). `placeScaffoldForSlug` returns the archetype and a suggested `authoring_scale`. `placeDecorationsForSlug` suggests events and layer files. `isAssetGeotype` marks a point with no interior (hydrant, meter, pole) as an asset row, not a place. Provider crosswalks cover Foursquare, Google, OSM, and HERE. The map picture is the oracle: a pin, a site boundary, open land, or a line.
 
 **Twinfile builds the simulation for that class.** A place unit records the archetype geotypes already resolved and inherits a golden base (`from: twinfile/base-campus:0.1.0` and the other `base-*` units). `@local-hosting/twinfile-core` checks the archetype's axes at load (stacked places set `level` on every space, sequenced places set `visit_order`). A scenario then stacks portable units in a fixed order: place, events, plan role bindings, scenario patches, args ([RFC 0001](packages/spec/rfcs/0001-five-layers.md)). An event names phases and the roles it expects. A plan binds those roles to this place. A runner reads the built bundle and writes a timeline ([Runners](packages/spec/doc/pack/runners.md)). Indoor, covered, and outdoor stay on each space as `exposure`. Geometry is a reference.
 
-Axis rules are written in the spec ([Place archetypes](packages/spec/doc/place/place-archetypes.md)) and executed in `@local-hosting/geotypes`. Field-level crosswalks to IMDF, BOT, Brick, SOSA, GTFS, and DTPR stay in the [appendix](packages/spec/doc/map/appendix.md).
+Axis rules are written in the spec ([Place archetypes](packages/spec/doc/place/place-archetypes.md)) and executed in `@local-hosting/trailmark/places`. Field-level crosswalks to IMDF, BOT, Brick, SOSA, GTFS, and DTPR stay in the [appendix](packages/spec/doc/map/appendix.md).
 
 | Precedent | What it standardizes | Geotypes (classify) | Twinfile (build the simulation) |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ Standards above are the normative neighbors. These are the papers and earlier fr
 - Fuller, A., Fan, Z., Day, C., & Barlow, C. (2020). [Digital twin: Enabling technologies, challenges and open research](https://doi.org/10.1109/ACCESS.2020.2998358). *IEEE Access*. Survey of IoT, AI, and VR stacks behind twins. Twinfile standardizes the unit and the build, and leaves the host stack alone.
 - [Digital Twin Consortium](https://www.digitaltwinconsortium.org/) capabilities periodic table. A capability checklist (data, integration, intelligence, UX, security), not a file format. Useful as a coverage map; Twinfile currently covers authoring, composition, digest, and scenario run.
 
-### Classifying places (geotypes)
+### Classifying places (trailmark)
 
 - OpenStreetMap [map features](https://wiki.openstreetmap.org/wiki/Map_features). Community tags (`amenity`, `building`, `highway`, `natural`, `waterway`) are the de facto global classification of mapped things. Geotypes keeps its own slugs and crosswalks them to OSM, Google, Foursquare, and HERE. The three axes are a projection of that map picture onto five archetypes.
 - Biljecki, F., Stoter, J., Ledoux, H., Zlatanova, S., & Çöltekin, A. (2015). [Applications of 3D city models: State of the art review](https://doi.org/10.3390/ijgi4042842). *ISPRS International Journal of Geo-Information*. Catalog of CityGML-style uses, including energy, noise, and emergency simulation. Those uses need a city object model. Geotypes starts from the map footprint. Twinfile adds only the layers the suggested event expects.

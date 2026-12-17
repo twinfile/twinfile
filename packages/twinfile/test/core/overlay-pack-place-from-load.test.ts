@@ -26,7 +26,7 @@ version: 0.1.0
 stability: example
 geotype:
   primary: creek
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: River fork overlay
@@ -76,7 +76,7 @@ version: 0.1.0
 stability: example
 geotype:
   primary: creek
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: After barrel
