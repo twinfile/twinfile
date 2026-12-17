@@ -7,7 +7,7 @@
   },
   "packageManager": "yarn@4.9.2",
   "resolutions": {
-    "@local-hosting/geokit": "npm:0.4.15",
+    "@local-hosting/waystone": "npm:^0.5.7",
     "@local-hosting/trailmark": "npm:^0.3.2"
   },
   "workspaces": [

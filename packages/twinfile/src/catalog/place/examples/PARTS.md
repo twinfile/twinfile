@@ -1,6 +1,6 @@
 # Campus parts (RFC 0009)
 
-`twin init place` points authors here when geotypes **`suggest_building_import`** is true (resolved **`campus`** archetype). This file is **authoring prose only** — not merged at `twin build`.
+`twin init place` points authors here when trailmark **`suggest_building_import`** is true (resolved **`campus`** archetype). This file is **authoring prose only** — not merged at `twin build`.
 
 **Patterns:** [Campus → building → floor](../../../../spec/doc/place/campus-building-floor.md).
 

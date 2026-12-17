@@ -18,10 +18,10 @@ This monorepo still bundles workspaces until those repos exist; **`yarn install`
 | Package | Registry |
 | --- | --- |
 | [`@local-hosting/trailmark`](https://github.com/local-hosting/trailmark) | GitHub Packages (external OSS) |
-| [`@local-hosting/geokit`](https://github.com/local-hosting/geokit) | **npmjs.com** (public) |
-| [`@local-hosting/logger`](https://github.com/local-hosting/logger) | **npmjs.com** (public) |
+| [`@local-hosting/waystone`](https://github.com/local-hosting/waystone) | GitHub Packages / npmjs |
+| [`@local-hosting/logger`](https://github.com/local-hosting/logger) | GitHub Packages / npmjs |
 
-Twinfile does not run geotypes’ repo checks inside **`yarn check:twinfile`** — only the installed package.
+Twinfile does not run trailmark’s repo checks inside **`yarn check:twinfile`** — only the installed package.
 
 ## Publishing
 

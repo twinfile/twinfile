@@ -59,7 +59,7 @@ Sources: category roots in `data/category/*.yml` set **`extent`** (`footprint` Â
 
 ### Assets are not places
 
-A registry slug for a **point asset with no interior** (stop sign, traffic light, fire hydrant, utility pole, meter, valve, well, tower, ATM) is **not a place**. Each one is listed under **`assets:`** in `place-archetype-rules.yml`. Asset slugs stay in the geotypes registry (`GEOTYPE_SLUGS`, crosswalks), but:
+A registry slug for a **point asset with no interior** (stop sign, traffic light, fire hydrant, utility pole, meter, valve, well, tower, ATM) is **not a place**. Each one is listed under **`assets:`** in `place-archetype-rules.yml`. Asset slugs stay in the trailmark registry (`GEOTYPE_SLUGS`, crosswalks), but:
 
 - They get no axes, archetype, or decorations, and they are absent from `GEOTYPE_LAYOUT_META_BY_SLUG`. They are listed in **`GEOTYPE_ASSET_SLUGS`** and checked with **`isAssetGeotype`**.
 - `twin init place --geotype <asset>` MUST fail. Model the asset as a row in the containing place's **`assets.yaml`** layer instead (e.g. a hydrant on a `public_park` place).

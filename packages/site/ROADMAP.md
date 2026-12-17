@@ -38,4 +38,4 @@ Maintainer index (not published on twinfile.org). Public stack: [`STACK.md`](STA
 
 ## Out of scope
 
-**Registry deps:** **npmjs** — **`@local-hosting/logger`**, **`@local-hosting/geokit`**; GitHub Packages — **`@local-hosting/trailmark/places`** (scoped).
+**Registry deps:** **npmjs** — **`@local-hosting/logger`**, **`@local-hosting/waystone`**; GitHub Packages — **`@local-hosting/trailmark/places`** (scoped).
