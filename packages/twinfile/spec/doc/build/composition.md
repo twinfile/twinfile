@@ -61,7 +61,7 @@ version: 0.2.0
 stability: example
 geotype:
   primary: shopping_mall
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 layers:
   - place/place.yaml
   - path: place/spaces.yaml
@@ -81,7 +81,7 @@ version: 0.1.0
 stability: example
 geotype:
   primary: university
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place: { name: Mobility hub campus, kind: mobility_hub, timezone: America/New_York }
   - spaces:
@@ -95,7 +95,7 @@ steps:
 Conventions:
 
 1. **Pick a base by map-first `place.archetype`**, not by geotype slug or story name (`campus`, `indoor_stack`, `linear`, `single_level`). See [Place recipe](../place/place-recipe.md) (two-question → archetype table).
-2. **`@local-hosting/geotypes`** publishes a **place scaffold** per slug (`placeScaffoldForSlug`): default **`archetype`** and **`authoring_scale`** — `twin init` sets **`from:`** to the matching **`base-*`** under `examples/`.
+2. **`@local-hosting/trailmark/places`** publishes a **place scaffold** per slug (`placeScaffoldForSlug`): default **`archetype`** and **`authoring_scale`** — `twin init` sets **`from:`** to the matching **`base-*`** under `examples/`.
 3. **Prefer one hop**: child → base. Deeper **`from:`** chains are allowed but harder to review.
 4. **Root bases** live under `examples/` (or your registry); they declare **no** **`from:`**.
 5. **Plan paths** live in **`layers:`** as `bindings/<event>.yaml` (after the place files). The nearest place unit wins on duplicate event names.

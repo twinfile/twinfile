@@ -26,7 +26,7 @@ kind: place
 name: my-site
 geotype:
   primary: convention_center
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 
 # 2) PATCH — your geometry & narrative (coarse → fine)
 layers:
@@ -143,7 +143,7 @@ Thin derived examples: [`mobility-hub/campus`](../../../src/catalog/place/exampl
 
 ## Geotype decorations
 
-Every `@local-hosting/geotypes` slug carries suggested decorators next to its archetype ([Place archetypes](place-archetypes.md#decorations)): **`events`** (which shared events to wire) and **`layers`** (decoration layer files such as `assets`, `sensors`, `routes`, `visits`). Look them up with `placeDecorationsForSlug('stadium')`.
+Every `@local-hosting/trailmark/places` slug carries suggested decorators next to its archetype ([Place archetypes](place-archetypes.md#decorations)): **`events`** (which shared events to wire) and **`layers`** (decoration layer files such as `assets`, `sensors`, `routes`, `visits`). Look them up with `placeDecorationsForSlug('stadium')`.
 
 **`twin init place <dir> --geotype <slug>`** applies them on top of the golden base (skip with **`--no-decorate`**):
 

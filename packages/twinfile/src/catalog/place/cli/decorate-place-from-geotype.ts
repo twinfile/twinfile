@@ -1,4 +1,4 @@
-import { placeDecorationsForSlug, type PlaceLayerKind } from '@local-hosting/geotypes';
+import { placeDecorationsForSlug, type PlaceLayerKind } from '@local-hosting/trailmark/places';
 
 import { loadTwinfile } from '@twinfile/twinfile';
 import { twinHeadPath } from '@twinfile/twinfile';

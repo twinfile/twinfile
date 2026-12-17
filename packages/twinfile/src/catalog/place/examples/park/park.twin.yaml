@@ -7,7 +7,7 @@ version: 0.3.0
 stability: example
 geotype:
   primary: public_park
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: Central Park

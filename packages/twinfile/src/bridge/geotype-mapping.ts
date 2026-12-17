@@ -1,1 +1,1 @@
-export { geotypeSlugForMapping } from '@local-hosting/geotypes';
+export { geotypeSlugForMapping } from '@local-hosting/trailmark/places';

@@ -64,7 +64,7 @@ name: airport
 version: 0.3.0
 geotype:
   primary: airport
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: Airport

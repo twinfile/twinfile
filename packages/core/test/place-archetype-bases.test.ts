@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { PLACE_ARCHETYPES } from '@local-hosting/geotypes';
+import { PLACE_ARCHETYPES } from '@local-hosting/trailmark/places';
 import { stringify } from 'yaml';
 import { describe, expect, it } from 'vitest';
 

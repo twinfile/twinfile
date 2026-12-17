@@ -17,7 +17,7 @@ This monorepo still bundles workspaces until those repos exist; **`yarn install`
 
 | Package | Registry |
 | --- | --- |
-| [`@local-hosting/geotypes`](https://github.com/local-hosting/geotypes) | GitHub Packages (external OSS) |
+| [`@local-hosting/trailmark`](https://github.com/local-hosting/trailmark) | GitHub Packages (external OSS) |
 | [`@local-hosting/geokit`](https://github.com/local-hosting/geokit) | **npmjs.com** (public) |
 | [`@local-hosting/logger`](https://github.com/local-hosting/logger) | **npmjs.com** (public) |
 

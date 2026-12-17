@@ -1,4 +1,4 @@
-import type { PlaceArchetype } from '@local-hosting/geotypes';
+import type { PlaceArchetype } from '@local-hosting/trailmark/places';
 
 /**
  * Fictional mid-Atlantic catalog cells (resolution 9) for scaffold and golden bases.

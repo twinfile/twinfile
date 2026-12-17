@@ -1,4 +1,4 @@
-import type { PlaceLayerKind } from '@local-hosting/geotypes';
+import type { PlaceLayerKind } from '@local-hosting/trailmark/places';
 
 export const VISITS_LAYER_HINT =
   'visits: optional visit moments (layout TOC; runtime movement is host-owned)';

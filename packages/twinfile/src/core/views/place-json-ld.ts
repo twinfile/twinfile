@@ -1,7 +1,7 @@
 import {
   resolveGeotypeRef,
   schemaOrgTypeForGeotypeRef,
-} from '@local-hosting/geotypes';
+} from '@local-hosting/trailmark/places';
 
 import { defaultPushRef } from '../pack/oci-push.js';
 import type { LoadedTwinfile } from '../load/load-twinfile.js';

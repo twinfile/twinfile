@@ -7,7 +7,7 @@ version: 1.2.0
 stability: example
 geotype:
   primary: stadium
-  registry: "@local-hosting/geotypes@0.2.0"
+  registry: "@local-hosting/trailmark@0.3.2"
 steps:
   - place:
       name: Madison Square Garden

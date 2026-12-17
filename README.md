@@ -78,7 +78,7 @@ Classification and simulation are different packages.
 
 **Twinfile builds the simulation for that class.** A place unit records the archetype geotypes already resolved and inherits a golden base (`from: twinfile/base-campus:0.1.0` and the other `base-*` units). `@local-hosting/twinfile-core` checks the archetype's axes at load (stacked places set `level` on every space, sequenced places set `visit_order`). A scenario then stacks portable units in a fixed order: place, events, plan role bindings, scenario patches, args ([RFC 0001](packages/spec/rfcs/0001-five-layers.md)). An event names phases and the roles it expects. A plan binds those roles to this place. A runner reads the built bundle and writes a timeline ([Runners](packages/spec/doc/pack/runners.md)). Indoor, covered, and outdoor stay on each space as `exposure`. Geometry is a reference.
 
-Axis rules are written in the spec ([Place archetypes](packages/spec/doc/place/place-archetypes.md)) and executed in `@local-hosting/geotypes`. Field-level crosswalks to IMDF, BOT, Brick, SOSA, GTFS, and DTPR stay in the [appendix](packages/spec/doc/map/appendix.md).
+Axis rules are written in the spec ([Place archetypes](packages/spec/doc/place/place-archetypes.md)) and executed in `@local-hosting/trailmark/places`. Field-level crosswalks to IMDF, BOT, Brick, SOSA, GTFS, and DTPR stay in the [appendix](packages/spec/doc/map/appendix.md).
 
 | Precedent | What it standardizes | Geotypes (classify) | Twinfile (build the simulation) |
 | --- | --- | --- | --- |

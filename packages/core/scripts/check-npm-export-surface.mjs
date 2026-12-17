@@ -19,11 +19,11 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-const geotypesInstalled = existsSync(
-  join(coreRoot, 'node_modules/@local-hosting/geotypes/package.json'),
+const trailmarkInstalled = existsSync(
+  join(coreRoot, 'node_modules/@local-hosting/trailmark/package.json'),
 );
-if (!geotypesInstalled) {
-  console.error('check-npm-export-surface: install @local-hosting/geotypes (GitHub Packages)');
+if (!trailmarkInstalled) {
+  console.error('check-npm-export-surface: install @local-hosting/trailmark (GitHub Packages)');
   process.exit(1);
 }
 

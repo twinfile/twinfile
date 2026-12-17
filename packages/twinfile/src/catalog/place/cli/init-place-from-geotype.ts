@@ -12,7 +12,7 @@ import {
   type PlaceArchetype,
   type PlaceAxes,
   type PlaceLayerKind,
-} from '@local-hosting/geotypes';
+} from '@local-hosting/trailmark/places';
 import { stringify } from 'yaml';
 
 import { PLACE_DEMO_EXT_H3 } from '../place/demo-ext-h3.js';
@@ -59,7 +59,7 @@ export function initPlaceFromGeotype(
 
   const slug = options.geotype.trim().toLowerCase();
   if (!resolveGeotypeRef(slug)) {
-    throw new Error(`Unknown geotype "${options.geotype}" (expected @local-hosting/geotypes slug)`);
+    throw new Error(`Unknown geotype "${options.geotype}" (expected @local-hosting/trailmark/places slug)`);
   }
   if (isAssetGeotype(slug)) {
     throw new Error(
@@ -143,8 +143,8 @@ export function pinnedGeotypeRegistry(): string {
   const corePkg = JSON.parse(readFileSync(corePkgPath, 'utf8')) as {
     twinfilePinnedDependencies?: Record<string, string>;
   };
-  const version = corePkg.twinfilePinnedDependencies?.['@local-hosting/geotypes'] ?? '0.2.0';
-  return `@local-hosting/geotypes@${version}`;
+  const version = corePkg.twinfilePinnedDependencies?.['@local-hosting/trailmark'] ?? '0.3.0';
+  return `@local-hosting/trailmark@${version}`;
 }
 
 function unitNameForDir(target: string, unitName?: string): string {

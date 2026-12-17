@@ -923,7 +923,7 @@ async function runExportJsonld(): Promise<number> {
 
   const doc = renderTwinfilePlaceView(loaded.value, 'jsonld');
   if (!doc) {
-    console.error('export jsonld: place unit needs geotype.primary (known @local-hosting/geotypes slug)');
+    console.error('export jsonld: place unit needs geotype.primary (known @local-hosting/trailmark/places slug)');
     return 1;
   }
 

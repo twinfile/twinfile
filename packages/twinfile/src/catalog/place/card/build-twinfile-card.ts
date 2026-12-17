@@ -7,7 +7,7 @@ import {
   slugToAcronym,
   type PlaceArchetypeAxes,
   type PlaceAxes,
-} from '@local-hosting/geotypes';
+} from '@local-hosting/trailmark/places';
 
 import { getPlaceArchetype, getPlaceAxes } from '../place/place-axes.js';
 import type {

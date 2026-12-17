@@ -1,4 +1,4 @@
-import type { PlaceArchetype, PlaceArchetypeAxes } from '@local-hosting/geotypes';
+import type { PlaceArchetype, PlaceArchetypeAxes } from '@local-hosting/trailmark/places';
 
 import type { LoadedTwinfile } from '@twinfile/twinfile';
 import { resolveAuditExamplesRoot } from '@twinfile/twinfile';
@@ -8,7 +8,7 @@ import type { Result, TwinError } from '@twinfile/twinfile';
 import { err, ok } from '@twinfile/twinfile';
 import { checkPlaceLayoutIndex } from '@twinfile/twinfile';
 
-export type { PlaceArchetype } from '@local-hosting/geotypes';
+export type { PlaceArchetype } from '@local-hosting/trailmark/places';
 
 export type PlaceVisitBeat = {
   id: string;

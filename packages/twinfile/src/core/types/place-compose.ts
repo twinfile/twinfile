@@ -1,4 +1,4 @@
-import type { PlaceArchetype, PlaceArchetypeAxes } from '@local-hosting/geotypes';
+import type { PlaceArchetype, PlaceArchetypeAxes } from '@local-hosting/trailmark/places';
 
 import type { ComposedBuildLayer } from './build-layer.js';
 import type { PlaceData } from '../build/contract-checker.js';
